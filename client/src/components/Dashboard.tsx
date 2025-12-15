@@ -52,7 +52,7 @@ const Dashboard: React.FC<DashboardProps> = ({ user, onLogout }) => {
       setStockPrices((prev) => {
         const newMap = new Map(prev);
         const oldPrice = newMap.get(data.ticker);
-        
+
         // Determine animation direction
         if (oldPrice) {
           const direction = data.price > oldPrice.price ? 'up' : 'down';
@@ -70,7 +70,7 @@ const Dashboard: React.FC<DashboardProps> = ({ user, onLogout }) => {
             return newAnimMap;
           });
         }
-        
+
         newMap.set(data.ticker, data);
         return newMap;
       });
@@ -93,7 +93,7 @@ const Dashboard: React.FC<DashboardProps> = ({ user, onLogout }) => {
     return () => {
       newSocket.close();
     };
-  }, []);
+  }, [socketUrl]);
 
   const showNotification = (type: 'success' | 'error', message: string) => {
     setNotification({ type, message });
@@ -240,7 +240,7 @@ const Dashboard: React.FC<DashboardProps> = ({ user, onLogout }) => {
                     </div>
                     {priceData ? (
                       <div>
-                        <div 
+                        <div
                           className={`text-3xl font-bold text-white mb-2 transition-all duration-300 ${
                             priceAnimations.get(ticker) === 'up' ? 'text-green-400 scale-110' :
                             priceAnimations.get(ticker) === 'down' ? 'text-red-400 scale-110' :
@@ -319,4 +319,3 @@ const Dashboard: React.FC<DashboardProps> = ({ user, onLogout }) => {
 };
 
 export default Dashboard;
-
