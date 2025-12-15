@@ -24,10 +24,17 @@ const Dashboard: React.FC<DashboardProps> = ({ user, onLogout }) => {
   const [priceAnimations, setPriceAnimations] = useState<Map<string, 'up' | 'down' | null>>(new Map());
   const [notification, setNotification] = useState<{ type: 'success' | 'error'; message: string } | null>(null);
 
+  // Determine Socket.io server URL
+  const socketUrl =
+    process.env.REACT_APP_SOCKET_URL ||
+    (process.env.REACT_APP_API_URL
+      ? process.env.REACT_APP_API_URL.replace(/\/api$/, '')
+      : 'http://localhost:5000');
+
   useEffect(() => {
     // Initialize socket connection
     const token = localStorage.getItem('token');
-    const newSocket = io('http://localhost:5000', {
+    const newSocket = io(socketUrl, {
       auth: { token },
     });
 
